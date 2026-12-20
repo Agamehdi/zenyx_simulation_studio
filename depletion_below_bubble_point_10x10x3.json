@@ -1,0 +1,147 @@
+{
+  "name": "Depletion below bubble point",
+  "description": "Primary depletion: free gas liberation, rising GOR and gravity segregation.",
+  "grid": {
+    "nx": 10,
+    "ny": 10,
+    "nz": 3,
+    "dx": 50.0,
+    "dy": 50.0,
+    "dz": [
+      8.0,
+      6.0,
+      10.0
+    ],
+    "top_depth": 2000.0,
+    "dip_x_deg": 0.0,
+    "dip_y_deg": 0.0,
+    "porosity": [
+      0.22,
+      0.18,
+      0.25
+    ],
+    "kx": [
+      200.0,
+      80.0,
+      350.0
+    ],
+    "ky": [
+      200.0,
+      80.0,
+      350.0
+    ],
+    "kz": [
+      20.0,
+      8.0,
+      35.0
+    ],
+    "ntg": [
+      1.0,
+      0.9,
+      1.0
+    ],
+    "rock_compressibility": 4.5e-05,
+    "p_ref": 250.0,
+    "heterogeneity": {
+      "enabled": false,
+      "log_perm_std": 0.8,
+      "corr_length_x": 3.0,
+      "corr_length_y": 3.0,
+      "poro_perm_coupling": 0.25,
+      "seed": 7
+    },
+    "faults": [],
+    "inactive": [],
+    "overrides": {}
+  },
+  "fluid": {
+    "api": 35.0,
+    "gas_gravity": 0.75,
+    "temperature_C": 90.0,
+    "bubble_point": 220.0,
+    "oil_compressibility": 0.00016,
+    "oil_visc_slope": 0.0006,
+    "water_density_sc": 1030.0,
+    "water_fvf_ref": 1.012,
+    "water_compressibility": 4.5e-05,
+    "water_viscosity": 0.42,
+    "water_p_ref": 250.0,
+    "p_table_max": 600.0,
+    "n_table": 90,
+    "user_table": null
+  },
+  "relperm": {
+    "swc": 0.2,
+    "sorw": 0.25,
+    "sorg": 0.15,
+    "sgc": 0.05,
+    "krw_max": 0.35,
+    "kro_max": 0.9,
+    "krg_max": 0.8,
+    "n_w": 2.5,
+    "n_ow": 2.0,
+    "n_g": 2.0,
+    "n_og": 2.5,
+    "pc_ow_max": 0.0,
+    "pc_ow_exp": 3.0,
+    "pc_go_max": 0.0,
+    "three_phase": "Stone II"
+  },
+  "init": {
+    "p_datum": 250.0,
+    "datum_depth": 2000.0,
+    "hydrostatic": true,
+    "sw": [
+      0.2
+    ],
+    "sg": [
+      0.0
+    ]
+  },
+  "wells": [
+    {
+      "name": "PROD-1",
+      "kind": "producer",
+      "i": 5,
+      "j": 5,
+      "k_top": 0,
+      "k_bottom": -1,
+      "control": "ORAT",
+      "target_rate": 700,
+      "bhp_limit": 50,
+      "inj_fluid": "water",
+      "radius": 0.1,
+      "skin": 0.0,
+      "open_day": 0.0,
+      "close_day": 1000000000.0,
+      "inj_composition": null
+    }
+  ],
+  "solver": {
+    "start_date": "2026-01-01",
+    "duration_days": 730.0,
+    "dt_init": 1.0,
+    "dt_min": 0.001,
+    "dt_max": 30.0,
+    "max_newton": 12,
+    "tol_cnv": 0.001,
+    "tol_mb": 1e-07,
+    "tol_well": 0.0001,
+    "report_every_days": 30.0,
+    "extra_report_days": [
+      0,
+      30,
+      90,
+      180,
+      365,
+      730
+    ],
+    "ds_target": 0.15,
+    "dp_target": 30.0,
+    "max_ds_iter": 0.2,
+    "max_dp_iter": 60.0,
+    "dt_growth_max": 2.0,
+    "linear_solver": "auto"
+  },
+  "mode": "black-oil"
+}

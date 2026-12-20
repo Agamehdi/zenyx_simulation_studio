@@ -1,0 +1,243 @@
+{
+  "name": "Base Case",
+  "description": "Inverted five-spot waterflood in a dipping, layered, heterogeneous reservoir with a partially sealing fault.",
+  "grid": {
+    "nx": 20,
+    "ny": 20,
+    "nz": 5,
+    "dx": 40.0,
+    "dy": 40.0,
+    "dz": [
+      4.0,
+      6.0,
+      5.0,
+      8.0,
+      5.0
+    ],
+    "top_depth": 2000.0,
+    "dip_x_deg": 1.5,
+    "dip_y_deg": 0.5,
+    "porosity": [
+      0.18,
+      0.24,
+      0.15,
+      0.26,
+      0.2
+    ],
+    "kx": [
+      120.0,
+      450.0,
+      40.0,
+      800.0,
+      220.0
+    ],
+    "ky": [
+      120.0,
+      450.0,
+      40.0,
+      800.0,
+      220.0
+    ],
+    "kz": [
+      12.0,
+      45.0,
+      2.0,
+      80.0,
+      22.0
+    ],
+    "ntg": [
+      0.85,
+      1.0,
+      0.6,
+      1.0,
+      0.9
+    ],
+    "rock_compressibility": 4.5e-05,
+    "p_ref": 250.0,
+    "heterogeneity": {
+      "enabled": true,
+      "log_perm_std": 0.7,
+      "corr_length_x": 5.0,
+      "corr_length_y": 3.0,
+      "poro_perm_coupling": 0.25,
+      "seed": 11
+    },
+    "faults": [
+      {
+        "name": "F1",
+        "axis": "y",
+        "index": 13,
+        "start": 0,
+        "end": 8,
+        "k_top": 0,
+        "k_bottom": -1,
+        "multiplier": 0.0
+      }
+    ],
+    "inactive": [],
+    "overrides": {}
+  },
+  "fluid": {
+    "api": 35.0,
+    "gas_gravity": 0.75,
+    "temperature_C": 90.0,
+    "bubble_point": 175.0,
+    "oil_compressibility": 0.00016,
+    "oil_visc_slope": 0.0006,
+    "water_density_sc": 1030.0,
+    "water_fvf_ref": 1.012,
+    "water_compressibility": 4.5e-05,
+    "water_viscosity": 0.42,
+    "water_p_ref": 250.0,
+    "p_table_max": 600.0,
+    "n_table": 90,
+    "user_table": null
+  },
+  "relperm": {
+    "swc": 0.2,
+    "sorw": 0.25,
+    "sorg": 0.15,
+    "sgc": 0.05,
+    "krw_max": 0.35,
+    "kro_max": 0.9,
+    "krg_max": 0.8,
+    "n_w": 2.5,
+    "n_ow": 2.0,
+    "n_g": 2.0,
+    "n_og": 2.5,
+    "pc_ow_max": 0.0,
+    "pc_ow_exp": 3.0,
+    "pc_go_max": 0.0,
+    "three_phase": "Stone II"
+  },
+  "init": {
+    "p_datum": 255.0,
+    "datum_depth": 2000.0,
+    "hydrostatic": true,
+    "sw": [
+      0.22,
+      0.2,
+      0.3,
+      0.18,
+      0.21
+    ],
+    "sg": [
+      0.0
+    ]
+  },
+  "wells": [
+    {
+      "name": "PROD-1",
+      "kind": "producer",
+      "i": 2,
+      "j": 2,
+      "k_top": 0,
+      "k_bottom": -1,
+      "control": "LRAT",
+      "target_rate": 350,
+      "bhp_limit": 110,
+      "inj_fluid": "water",
+      "radius": 0.1,
+      "skin": 0.0,
+      "open_day": 0.0,
+      "close_day": 1000000000.0,
+      "inj_composition": null
+    },
+    {
+      "name": "PROD-2",
+      "kind": "producer",
+      "i": 17,
+      "j": 2,
+      "k_top": 0,
+      "k_bottom": -1,
+      "control": "LRAT",
+      "target_rate": 350,
+      "bhp_limit": 110,
+      "inj_fluid": "water",
+      "radius": 0.1,
+      "skin": 0.0,
+      "open_day": 0.0,
+      "close_day": 1000000000.0,
+      "inj_composition": null
+    },
+    {
+      "name": "PROD-3",
+      "kind": "producer",
+      "i": 2,
+      "j": 17,
+      "k_top": 0,
+      "k_bottom": -1,
+      "control": "LRAT",
+      "target_rate": 350,
+      "bhp_limit": 110,
+      "inj_fluid": "water",
+      "radius": 0.1,
+      "skin": 0.0,
+      "open_day": 0.0,
+      "close_day": 1000000000.0,
+      "inj_composition": null
+    },
+    {
+      "name": "PROD-4",
+      "kind": "producer",
+      "i": 17,
+      "j": 17,
+      "k_top": 0,
+      "k_bottom": -1,
+      "control": "LRAT",
+      "target_rate": 350,
+      "bhp_limit": 110,
+      "inj_fluid": "water",
+      "radius": 0.1,
+      "skin": 0.0,
+      "open_day": 0.0,
+      "close_day": 1000000000.0,
+      "inj_composition": null
+    },
+    {
+      "name": "INJ-1",
+      "kind": "injector",
+      "i": 10,
+      "j": 10,
+      "k_top": 0,
+      "k_bottom": -1,
+      "control": "RATE",
+      "target_rate": 2000,
+      "bhp_limit": 300,
+      "inj_fluid": "water",
+      "radius": 0.1,
+      "skin": 0.0,
+      "open_day": 0.0,
+      "close_day": 1000000000.0,
+      "inj_composition": null
+    }
+  ],
+  "solver": {
+    "start_date": "2026-01-01",
+    "duration_days": 1095.0,
+    "dt_init": 1.0,
+    "dt_min": 0.001,
+    "dt_max": 30.0,
+    "max_newton": 12,
+    "tol_cnv": 0.001,
+    "tol_mb": 1e-07,
+    "tol_well": 0.0001,
+    "report_every_days": 30.0,
+    "extra_report_days": [
+      0,
+      30,
+      90,
+      180,
+      365,
+      730,
+      1095
+    ],
+    "ds_target": 0.15,
+    "dp_target": 30.0,
+    "max_ds_iter": 0.2,
+    "max_dp_iter": 60.0,
+    "dt_growth_max": 2.0,
+    "linear_solver": "auto"
+  },
+  "mode": "black-oil"
+}

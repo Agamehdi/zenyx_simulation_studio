@@ -1,0 +1,10 @@
+# ResSim 3D — tested with Python 3.13 (works with Python ≥ 3.10)
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+plotly>=6.0
+streamlit>=1.50
+pyamg>=5.0          # algebraic multigrid for the CPR pressure stage (falls back to sparse LU if absent)
+h5py>=3.10          # HDF5 export of results
+kaleido>=1.0        # optional: PNG export of figures from the plot toolbar / scripts
+pytest>=8.0         # test suite
